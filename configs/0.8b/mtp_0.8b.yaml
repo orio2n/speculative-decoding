@@ -1,0 +1,10 @@
+# Qwen3.5-0.8B + sa tête MTP (self-speculative).
+# Si le checkpoint 0.8B n'a pas de tête MTP, vLLM refuse de démarrer : utiliser ngram_0.8b.yaml.
+model: Qwen/Qwen3.5-0.8B
+port: 8000
+dtype: bfloat16
+max-model-len: 8192
+gpu-memory-utilization: 0.90
+seed: 0
+# NB : le nom de méthode dépend de la version de vLLM ("qwen3_next_mtp" ou "mtp").
+speculative-config: '{"method": "qwen3_next_mtp", "num_speculative_tokens": 2}'

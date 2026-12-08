@@ -1,0 +1,9 @@
+# Variante légère : Qwen3.5-0.8B comme modèle servi (≈ 1,6 Go de poids, tient sur un GPU de 8 Go).
+# Utile pour répéter la démo sur une petite carte, ou pour lancer deux serveurs sur un même GPU.
+# Mêmes paramètres que configs/baseline.yaml, seul `model` change.
+model: Qwen/Qwen3.5-0.8B
+port: 8000
+dtype: bfloat16
+max-model-len: 8192
+gpu-memory-utilization: 0.90
+seed: 0

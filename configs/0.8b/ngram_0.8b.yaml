@@ -1,0 +1,8 @@
+# Qwen3.5-0.8B + prompt lookup (n-gram) : aucun modèle en plus.
+model: Qwen/Qwen3.5-0.8B
+port: 8000
+dtype: bfloat16
+max-model-len: 8192
+gpu-memory-utilization: 0.90
+seed: 0
+speculative-config: '{"method": "ngram", "num_speculative_tokens": 4, "prompt_lookup_min": 2, "prompt_lookup_max": 4}'

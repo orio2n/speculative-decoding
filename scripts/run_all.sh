@@ -3,6 +3,8 @@
 # Les serveurs tournent l'un après l'autre (un seul GPU, mesures non perturbées).
 #   Usage : scripts/run_all.sh                       # baseline mtp draft ngram
 #           scripts/run_all.sh mtp_k1 mtp_k3 mtp_k4  # balayage de k
+#           BENCH=py scripts/run_all.sh              # bench Python (demo/04_bench.py) au lieu de vllm bench
+#   BENCH_ARGS="--concurrency 1 4" : arguments en plus pour demo/04_bench.py
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -30,9 +32,17 @@ for name in "${CONFIGS[@]}"; do
     sleep 5
   done
 
-  scripts/bench.sh "$name"
+  if [[ "${BENCH:-vllm}" == py ]]; then
+    python demo/04_bench.py --name "$name" --port "$PORT" ${BENCH_ARGS:-}
+  else
+    scripts/bench.sh "$name"
+  fi
 
   cleanup; SERVER_PID=""
   sleep 10   # laisse le GPU se libérer
 done
-echo "=== terminé. Figures : python plots/plot_results.py"
+if [[ "${BENCH:-vllm}" == py ]]; then
+  echo "=== terminé. Comparaison : python demo/05_compare.py"
+else
+  echo "=== terminé. Figures : python plots/plot_results.py"
+fi
