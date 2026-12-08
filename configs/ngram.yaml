@@ -1,0 +1,10 @@
+# Prompt lookup / n-gram : les tokens proposés sont recopiés depuis le prompt
+# (le dernier n-gram généré est cherché dans le contexte). Aucun modèle en plus.
+# Très efficace quand la sortie recopie l'entrée (édition de code, résumé, RAG).
+model: Qwen/Qwen3.5-9B
+port: 8000
+dtype: bfloat16
+max-model-len: 8192
+gpu-memory-utilization: 0.90
+seed: 0
+speculative-config: '{"method": "ngram", "num_speculative_tokens": 4, "prompt_lookup_min": 2, "prompt_lookup_max": 4}'

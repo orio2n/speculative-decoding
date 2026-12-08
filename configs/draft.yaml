@@ -1,0 +1,11 @@
+# Speculative decoding "classique" (Leviathan et al. 2023) : un petit modèle draft
+# de la même famille (même tokenizer) propose k tokens, le 9B vérifie.
+# Expérimental : le support d'un draft model *hybride* (Gated DeltaNet) dépend de la version de vLLM.
+model: Qwen/Qwen3.5-9B
+port: 8000
+dtype: bfloat16
+max-model-len: 8192
+gpu-memory-utilization: 0.90
+seed: 0
+# Sur les anciennes versions de vLLM, retirer "method" (la présence de "model" suffit).
+speculative-config: '{"method": "draft_model", "model": "Qwen/Qwen3.5-0.8B", "num_speculative_tokens": 4}'

@@ -1,0 +1,11 @@
+# Référence : Qwen3.5-9B, décodage autorégressif classique (1 token / forward).
+# Tous les configs partagent exactement les mêmes paramètres ci-dessous :
+# seule la ligne `speculative-config` change d'un fichier à l'autre.
+model: Qwen/Qwen3.5-9B
+port: 8000
+dtype: bfloat16
+max-model-len: 8192
+gpu-memory-utilization: 0.90
+seed: 0
+# Qwen3.5 est multimodal : décommenter pour ne pas réserver de mémoire à l'encodeur vision.
+# limit-mm-per-prompt: '{"image": 0, "video": 0}'

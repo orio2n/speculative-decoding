@@ -1,0 +1,10 @@
+# Self-speculative decoding via la tête MTP (Multi-Token Prediction) native de Qwen3.5.
+# Pas de modèle draft externe : la tête MTP propose k tokens, le modèle les vérifie en 1 forward.
+model: Qwen/Qwen3.5-9B
+port: 8000
+dtype: bfloat16
+max-model-len: 8192
+gpu-memory-utilization: 0.90
+seed: 0
+# NB : le nom de méthode dépend de la version de vLLM ("qwen3_next_mtp" ou "mtp").
+speculative-config: '{"method": "qwen3_next_mtp", "num_speculative_tokens": 2}'

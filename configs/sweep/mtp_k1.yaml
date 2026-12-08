@@ -1,0 +1,8 @@
+# Balayage du nombre de tokens spéculés (k) pour MTP. k=2 correspond à configs/mtp.yaml.
+model: Qwen/Qwen3.5-9B
+port: 8000
+dtype: bfloat16
+max-model-len: 8192
+gpu-memory-utilization: 0.90
+seed: 0
+speculative-config: '{"method": "qwen3_next_mtp", "num_speculative_tokens": 1}'

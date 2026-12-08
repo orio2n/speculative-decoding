@@ -1,0 +1,10 @@
+[project]
+name = "spec-decoding-demo"
+version = "0.1.0"
+description = "Qwen3.5-9B : comparaison avec / sans speculative decoding (vLLM)"
+requires-python = ">=3.12"
+dependencies = [
+    "vllm",
+    "matplotlib",
+    "pyyaml",
+]
